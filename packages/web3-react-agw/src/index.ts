@@ -10,13 +10,17 @@ import type {
   ProviderRpcError,
 } from '@web3-react/types';
 import { Connector } from '@web3-react/types';
-import { type EIP1193Provider } from 'viem';
+import { type EIP1193Provider, hexToNumber, isHex } from 'viem';
 import { abstractTestnet } from 'viem/chains';
 
 const AGW_APP_ID = 'cm04asygd041fmry9zmcyn5o5';
 
 function parseChainId(chainId: string | number) {
-  return typeof chainId === 'string' ? Number.parseInt(chainId, 16) : chainId;
+  if (typeof chainId === 'number') return chainId;
+  if (!isHex(chainId)) {
+    throw new Error(`Invalid chain ID: ${chainId}`);
+  }
+  return hexToNumber(chainId);
 }
 
 export interface AbstractGlobalWalletConstructorArgs {
